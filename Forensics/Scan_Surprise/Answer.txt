@@ -1,0 +1,12 @@
+ 1) First we will connect with the provided ssh login credentials and then we will download the challenge.zip file.
+ 2) When we extract the file we will see a whole new directory called home/ctf-player/drop-in.
+ 3) There we see that there is the flag.png and when we open it with the command xdg-open we will notice that there is the qr code.
+ 4) We can easily scan code through phone's camera but if we dont have phone and want to scan through the terminal how we will do ?
+ 5) We will use the tool called zbar and with the help of command  zbarimg --quiet --rawflag.png  we will get our flag.
+ 6) When you run zbarimg, it gives you three things:
+ The type of code → QR-Code:
+ The actual data → https://example.com
+ A status message at the bottom → scanned 1 barcode symbols...
+ You usually only care about #2.
+--quiet → hides #3 (the status message). It's like turning off the chatter so you only see the result.
+--raw → hides #1 (the QR-Code: label). It's like saying just give me the data, dont tell me what kind of code it was.

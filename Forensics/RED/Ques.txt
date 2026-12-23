@@ -1,0 +1,4 @@
+ RED, RED, RED, RED 
+ Hint 1 : The file carries text its author typed into it by hand. Read the file's chunks before you touch a pixel, and treat what you find there as an instruction rather than as decoration. Hint 2: I found the text. Now what?
+, Read the first letter of each line of the text you found. It is not there for its literary merit. What do I do with the pixels?
+,Use all four channels. The image has four, and a script or tool that assumes three drops a quarter of the stream and gives you nothing that decodes.

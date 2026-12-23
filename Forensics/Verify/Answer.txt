@@ -1,0 +1,4 @@
+1)First we will launch the instance, and we will be provided with the ssh, we will paste the ssh code into our terminal with the password and we will get inside the instance
+ 2) Then we will do the ls command and we will see three files checksum.txt decrypt.sh and files
+ 3) When we open the files directory we  will see so many files so first we will use the sha256sum command in the particular files and decrypt all the files and then we will match our code which was in checksum.txt and then we will match it with the command grep the command is sha256sum /home/ctf-player/drop-in/files/* | grep 992ab57cda630d0d5ebbaf49928590aa91f2a063851f640ab7341146641b33dd and then we will get the file.
+ 4) After getting the file we will then decrypt it with the command decrypt.sh and the file name and then we will get our flag. 

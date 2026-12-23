@@ -1,0 +1,7 @@
+ 1) First we will download the pdf file with the help of wget command.
+ 2) When we open the file we will see some alphanumeric values.
+ 3) We then use the command file file_name.pdf to check if its actually pdf or not and we come to know its a png file. 3) So we will now copy the file and then convert it into png and we will get the rest of the code.
+ 4) We can use other tools to check if the file is actually the file we opened.
+ a) file command.
+ b) exiftool command to find the metadata of the file.
+ c) xxd tool to check the hexadecimal signature.

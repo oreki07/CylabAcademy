@@ -1,0 +1,7 @@
+ 1) First we will download the file with the help of wget command
+ 2)  Then we will unzip the file because it is a zip file and then we will see that we are not able to open the file
+ 3) Then we will use the strings command with the file name and with the pipeline '|' grep to find the excepted flags , grep command finds the search/filter inside the file it basically sorts it. 
+
+IMPORTANT:  A .dd file is a raw binary disk image (a bit-for-bit copy of a storage drive, like a USB stick or hard drive). Because it contains raw binary data (1s and 0s), filesystem metadata, and non-printable characters, standard text commands like cat or opening it in a normal text editor will just dump unreadable gibberish and might even mess up your terminal display.
+
+The strings command solves this by scanning the binary file and extracting only sequences of printable, human-readable ASCII characters (by default, 4 or more characters in a row). 

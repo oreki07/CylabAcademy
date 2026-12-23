@@ -1,0 +1,4 @@
+ 1) First we will download the png file with the help of wget command.
+ 2) After getting the file when we open it with the help of xdg-open ( used to open image file) we will only see the red box.
+ 3) From the hints we can see that we have to see the chunks and we will use the strings command strings img.png.
+ 4) After looking the result we have to read the first letter of every sentence it says It Check LSB - LSB is least significant bit from the image and then we change color pattern from R  to RGBA and we will see base64 and then we will decode it and we will get the flag. 
