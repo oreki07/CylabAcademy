@@ -1,0 +1,5 @@
+ 1) First we will download the file and then we will unzip it because its in a zip file.
+ 2) Then we will find a jpg file and when we open it we will find an image.
+ 3) Now we will try to find the flag. 4) We will first use the file command to check if its actually a jpeg file or not and we find that it is a jpg file.
+ 4) Then we will use the strings command and we find some random strings and there isn't any flags there. 
+ 5) Then we will use the exiftool command and then we will find the base64 code in the Attribution URL and when we decode it with the command echo -n 'YWNhZGVteXtNRTc0RDQ3QV9ISUREM05fOTI3MTgzYjN9Cg==' | base64 -d  we will get our flag.
