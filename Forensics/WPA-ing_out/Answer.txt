@@ -1,0 +1,4 @@
+ 1)First we will download the pcap file with the help of wget command.
+ 2) Then we will try to find the password with the help of rockyou.txt file.
+ 3) So to see where the rockyou.txt file is we will locate it with the help of locate command.
+ 4) With the help of aircrack tool we will find the command by applying rockyou.txt, so the command will be aircrack-ng wpa-ing_out.pcap -w /usr/share/wordlists/seclists/Passwords/Leaked-Databases/rockyou.txt  and then we will get our password
