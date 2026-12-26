@@ -1,0 +1,14 @@
+1) First we will establish a connection with the command nc command.
+2) Then we will be introduced with the hash value.
+3) We can either do with the cracknation or with the john the riper.
+                     * JOHN THE RIPER METHOD*
+1) First we will download the john the riper tool.
+2) Then we will search for what type of hash the particular hash is from the analyze haze in cyberchef.
+3) Then we will save the hash value in a txt file. 
+4) Then we will write the command ./john/run/john  and then the saved text file. for example ./john/run/john hash.txt
+5) Then we will provide the particular hash type  with the txt file  ./john/run/john/ --format=RAW-MD5 hash.txt
+6) Then we will get our particular hash in a file which john will make and then when we cat it we will get our answer..
+                      * With the help of CrackNation*
+1) First we will identify the hash type either from cyberchef or hash type identifier.
+2) Then we will go to the cracknation and paste the particular hash value and then we will get our answer.
+
