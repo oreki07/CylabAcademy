@@ -1,0 +1,4 @@
+ 1) First we will get both the files with the command wget.
+ 2) Then we will check the files in message.txt we will find the encrypted code and in the python file we will see its a deffie hellman code.
+ 3) We will use the charcode option in cyberchef and as there is an xor operation happening so we will add XOR bruete force option.
+ 4) Then we will get our flag in one of the key.
