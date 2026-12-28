@@ -1,0 +1,4 @@
+1) First we will download the file with the command wget.
+2) Then we will read the file with the help of cat command.
+3) Then we will see a code as it. It is a ROT13 code as it is already mentioned in the question. lol.
+4) Then we will decrypt it in the cyberchef and we will get our flag.
