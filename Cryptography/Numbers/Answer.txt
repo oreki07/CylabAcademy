@@ -1,0 +1,6 @@
+1) First we will download the file with the command wget.
+2) Then we will see it is a png file and when we open it with the command xdg-open and file name we will see some numbers.
+3) In the image it is already been given the curly braces so it means before that is the flag format and between the curly braces is the material.
+4) So we will extract the text from the image with the help of image to text website.
+5) After doing that we will get our text and then in cyberchef we will use the Magic tool and extract the value by removing the braces.
+6) it will give us the flag we just have to place the braces. 
