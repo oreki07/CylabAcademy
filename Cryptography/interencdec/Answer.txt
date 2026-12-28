@@ -1,0 +1,5 @@
+1) FIrst we will download the file with the command wget.
+2) Then we will open the file and see there is a base64 code.
+3) When we paste the base64 code into the  cyberchef it returns another base64 code.
+4) When we decrypt it, it returns a code with {}. 
+5) Then we will try the rot13 brute force and we will see that there is our flag.
