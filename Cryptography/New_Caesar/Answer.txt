@@ -1,0 +1,5 @@
+1) FIrst we will download the py file.
+2) Then we will analyze the file which is basically a base16 encoding.
+3) Then we will make our own decryption file where  we note one point that if an encryption adds something , decryption substracts it.
+4) We dont know the original key so we will go for the brute force method. We will then reverse the base16 encoding.
+5) And then our flag will be stored in key p. 
