@@ -1,0 +1,3 @@
+1) FIrst we will download the jpg file and we will see a picture of doll in there.
+  2) As mentioned in the question it is a Matryoshika Doll so it means there is another doll inside the doll.
+  3) So we will use a tool called binwalk and we will go deeper into the file and then at last we will get our flag.
