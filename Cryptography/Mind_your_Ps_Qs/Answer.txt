@@ -1,0 +1,1 @@
+The easy method is just paste values of C,N,E into the cipher calculator and you'll get your flag
