@@ -1,0 +1,228 @@
+1. Objective
+The objective of this challenge was to analyse a Python application called Arcane Calculator and discover the license key required to unlock its full version.
+
+The application contained a locked feature that required a valid license key. Instead of guessing the key, we analysed the source code to understand how the application generated and validated it.
+
+Our goal was to:
+- Understand the license-key validation mechanism.
+- Identify how the dynamic portion of the key was generated.
+- Calculate the correct SHA256 hash.
+- Extract the required characters.
+- Construct the complete license key.
+- Understand how the application decrypts its full version.
+2. Initial Source Code Analysis
+First, we examined the provided Python source code.
+
+We discovered the following variables:
+username_trial = "RICHARDSON"
+bUsername_trial = b"RICHARDSON"
+
+key_part_static1_trial = "academy{1n_7h3_kk3y_of_"
+key_part_dynamic1_trial = "xxxxxxxx"
+key_part_static2_trial = "}"
+
+
+From these variables, we understood that the license key consists of three parts:
+1. Static prefix: academy{1n_7h3_kk3y_of_
+2. Dynamic portion: Eight characters.
+3. Static suffix: }
+The only unknown part was the eight-character dynamic section.
+3. Analysing the check_key() Function
+Next, we examined the check_key() function.
+
+This function was responsible for validating the license key entered by the user.
+
+We discovered that the application used the SHA256 hashing algorithm to generate the dynamic portion.
+
+The important code was:
+hashlib.sha256(username_trial).hexdigest()[4]
+hashlib.sha256(username_trial).hexdigest()[5]
+hashlib.sha256(username_trial).hexdigest()[3]
+hashlib.sha256(username_trial).hexdigest()[6]
+hashlib.sha256(username_trial).hexdigest()[2]
+hashlib.sha256(username_trial).hexdigest()[7]
+hashlib.sha256(username_trial).hexdigest()[1]
+hashlib.sha256(username_trial).hexdigest()[8]
+
+
+This revealed that the application was extracting specific characters from the SHA256 hash of the username.
+
+The extraction order was:
+[4, 5, 3, 6, 2, 7, 1, 8]
+
+
+Python uses zero-based indexing, which means the first character of a string has index 0.
+4. Calculating the SHA256 Hash
+After identifying the username as RICHARDSON, we calculated its SHA256 hash using Python's hashlib library.
+
+Python code:
+import hashlib
+
+username = b"RICHARDSON"
+
+hashed = hashlib.sha256(username).hexdigest()
+
+print(hashed)
+
+
+Output:
+47345a7a18d82ea4f3455b5bd0c470891e280ad4488c45f9cbc9d5389394de29
+
+
+SHA256 generates a 64-character hexadecimal hash.
+
+We now had the hash required to extract the dynamic portion of the license key.
+5. Extracting the Dynamic Key
+After obtaining the SHA256 hash, we extracted characters from the positions identified in the check_key() function.
+
+Python code:
+indices = [4, 5, 3, 6, 2, 7, 1, 8]
+
+dynamic_key = ""
+
+for i in indices:
+    dynamic_key += hashed[i]
+
+print(dynamic_key)
+
+
+Character extraction:
+Index	Character
+4	5
+5	a
+3	4
+6	7
+2	3
+7	a
+1	7
+8	1
+The extracted characters formed the following dynamic key:
+5a473a71
+
+
+6. Constructing the Complete License Key
+After obtaining the dynamic portion, we combined it with the static prefix and suffix.
+
+Python code:
+prefix = "academy{1n_7h3_kk3y_of_"
+dynamic = "5a473a71"
+suffix = "}"
+
+license_key = prefix + dynamic + suffix
+
+print(license_key)
+
+
+Final license key:
+academy{1n_7h3_kk3y_of_5a473a71}
+
+
+This was the key derived from the application's validation logic.
+7. Understanding the Decryption Mechanism
+After analysing the license validation mechanism, we examined the decrypt_full_version() function.
+
+We discovered that the application used Fernet encryption to decrypt the embedded full-version program.
+
+The important code was:
+key_base64 = base64.b64encode(key_str.encode())
+
+f = Fernet(key_base64)
+
+full_version_code = f.decrypt(full_version)
+
+
+How it works:
+1. The license key is converted into bytes using .encode().
+2. Base64 encoding converts those bytes into the format required by the Fernet constructor.
+3. Fernet uses the resulting key to decrypt the encrypted full-version payload.
+4. The decrypted Python source code is written into keygenme.py.
+5. The application changes its execution flags and runs the full version.
+Cryptographic techniques used:
+Algorithm	Purpose
+SHA256	Generates the hash used for license validation.
+Base64	Encodes the license key into the required format.
+Fernet	Decrypts the encrypted full-version program.
+Note: Base64 is an encoding technique, not an encryption algorithm.
+8. Security Observations
+During the analysis, we identified the following security weaknesses:
+
+1. Client-side license validation
+
+The license-validation logic was available directly in the Python source code, making it possible to inspect and reproduce.
+
+2. Hardcoded username
+
+The username RICHARDSON was embedded directly in the application.
+
+3. Predictable key generation
+
+The dynamic portion was generated using a fixed username and specific SHA256 character positions.
+
+4. Source-code exposure
+
+The application contained the logic required to validate the key and decrypt the full-version payload.
+
+Security lesson:
+
+Developers should avoid relying entirely on client-side license validation. Important licensing decisions should be verified securely, preferably using server-side verification or digital signatures.
+9. Tools and Technologies Used
+- Python 3
+- hashlib library
+- SHA256 hashing algorithm
+- Base64 encoding
+- Cryptography library
+- Fernet symmetric encryption
+- Python source-code analysis
+10. Conclusion
+In this challenge, we successfully reverse-engineered the license-key validation mechanism of the Arcane Calculator application.
+
+Initially, we analysed the source code and identified the fixed username and license-key structure. We then examined the check_key() function and discovered that the dynamic portion was generated by extracting specific characters from the SHA256 hash of the username RICHARDSON.
+
+After calculating the hash, we extracted the characters using the index sequence [4, 5, 3, 6, 2, 7, 1, 8], which produced the dynamic key 5a473a71.
+
+We combined this with the static prefix and suffix to construct the license key:
+academy{1n_7h3_kk3y_of_5a473a71}
+
+
+Finally, we analysed how the application used Base64 encoding and Fernet encryption to decrypt its embedded full-version program.
+
+This challenge helped us understand Python source-code analysis, SHA256 hashing, character indexing, license-key validation and symmetric encryption.
+11. Appendix – Complete Key Generation Script
+The following script reproduces the license-key generation process:
+import hashlib
+
+# Original username
+username = b"RICHARDSON"
+
+# Generate SHA256 hash
+hashed = hashlib.sha256(username).hexdigest()
+
+print("SHA256 Hash:", hashed)
+
+# Character positions from check_key()
+indices = [4, 5, 3, 6, 2, 7, 1, 8]
+
+# Extract dynamic portion
+dynamic_key = ""
+
+for i in indices:
+    dynamic_key += hashed[i]
+
+print("Dynamic Key:", dynamic_key)
+
+# Construct complete license key
+prefix = "academy{1n_7h3_kk3y_of_"
+suffix = "}"
+
+license_key = prefix + dynamic_key + suffix
+
+print("Final License Key:", license_key)
+
+
+Expected output:
+SHA256 Hash: 47345a7a18d82ea4f3455b5bd0c470891e280ad4488c45f9cbc9d5389394de29
+
+Dynamic Key: 5a473a71
+
+Final License Key: academy{1n_7h3_kk3y_of_5a473a71}
+
