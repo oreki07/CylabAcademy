@@ -1,0 +1,18 @@
+                            We can do this Question with two methods
+1st method: Through Wireshark
+
+1) First we will open the pcap file which will redirect us to the wireshark
+2) Then we will see there are bunch of http requests which are encrypted.
+3) We will see the packet which is not encrypted and then we will follow it to the http stream.
+4) Then we will see a flag format encrypted code.
+5) We will copy it and then try to use the rot13 bruete force and then we will get the flag.
+
+2nd Method: Through Strings method
+
+
+1) First we will use the string command on the pcap file and we will get a bunch of jumbled stuffs.
+2) Then we will use the grep command with the '{' and we will get the encrypted code which is in flag format.
+3) Then we will try it with the rot13 and if we dont know if its rot13 then we will use the caeser cipher encoder and we will increase the shifts until we get our flag.
+
+
+
